@@ -1,23 +1,22 @@
 #ifndef SENSOR_H
 #define SENSOR_H
+
 #include <stdint.h>
 #include <time.h>
 
- typedef struct
+typedef struct
 {
-    /* data */
-    time_t timeStamp;
-    float tempC;
-    float rhPCT;
-
+    time_t t;
+    float temp_c;
+    float rh_pct;
 } reading_t;
- 
-/* Convert the hdwr raw numbers into measurements the door can use.
- * base: address returned by iom361_initialize. 
-   tempc/rhPCT: addresses of separate writable floats receiving C and %RH, rounded to one decimal place.
- * Returns 0 on success or the iom361 error code; bad output pointers return 1.
- * On any error, both caller variables keep their previous values. */
 
-int sensor_read(uint32_t *base, float *tempc, float *rhpct);
+/* Read and round both measurements. Failure leaves *r unchanged.
+   Returns zero, an iom361 error code, or -1 for a NULL r. */
+int sensor_read(uint32_t *base, time_t now, reading_t *r);
+
+/* Write UTC YYYY-MM-DD HH:MM:SS into at least 20 bytes.
+   Returns zero on success, -1 on failure. */
+int sensor_format_time(time_t now, char text[20]);
 
 #endif

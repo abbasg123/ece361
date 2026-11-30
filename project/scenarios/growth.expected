@@ -1,0 +1,7 @@
+2026-10-06 08:00:00 state=CLOSED temp=10.0 rh=45.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:01 state=CLOSED temp=20.0 rh=45.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:02 state=CLOSED temp=30.0 rh=45.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:03 state=CLOSED temp=40.0 rh=45.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:04 state=CLOSED temp=25.0 rh=45.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:05 state=CLOSED temp=35.0 rh=45.0 leds=0x0 status=0x00000000
+p90=40.0 index=5 count=6

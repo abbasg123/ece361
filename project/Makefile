@@ -1,22 +1,32 @@
 CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra
+CFLAGS = -std=c11 -Wall -Wextra -pedantic
+LDLIBS = -lm
 
-TARGET = door
-SOURCES = main.c sensor.c fsm.c store.c aux.c report.c iom361_r4.c
+SOURCES = main.c sensor.c fsm.c store.c aux.c report.c bits.c iom361_r4.c
 OBJECTS = $(SOURCES:.c=.o)
-DEPS = $(SOURCES:.c=.d)
+MODULES = $(filter-out main.o,$(OBJECTS))
 
-.PHONY: all clean
+.PHONY: all test memcheck clean
 
-all: $(TARGET)
+all: door
 
-$(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(OBJECTS) $(LDLIBS)
+door: $(OBJECTS)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 %.o: %.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
 
--include $(DEPS)
+tests/test_project: tests/test_project.c $(MODULES)
+	$(CC) $(CFLAGS) -MMD -MP -I. $(LDFLAGS) -o $@ tests/test_project.c $(MODULES) $(LDLIBS)
+
+test: door tests/test_project
+	./tests/test_project
+
+memcheck:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="$(CFLAGS) -g -fsanitize=address,undefined -fno-omit-frame-pointer" LDFLAGS="$(LDFLAGS) -fsanitize=address,undefined" test
 
 clean:
-	rm -f $(TARGET) $(OBJECTS) $(DEPS)
+	rm -f door $(OBJECTS) $(OBJECTS:.o=.d) tests/test_project tests/test_project.d tests/actual.txt tests/invalid.txt
+
+-include $(OBJECTS:.o=.d) tests/test_project.d

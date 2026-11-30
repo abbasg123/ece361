@@ -1,0 +1,6 @@
+start 1791273600
+# tick temperature humidity switches
+0 21.0 45.0 0x0
+1 21.0 45.0 0x1
+2 21.0 45.0 0x0
+12 21.0 45.0 0x0

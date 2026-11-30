@@ -1,0 +1,16 @@
+2026-10-06 08:00:00 state=CLOSED temp=21.0 rh=45.0 leds=0x0 status=0x00000000
+2026-10-06 08:00:01 state=OPENING temp=57.0 rh=45.0 leds=0x5 status=0x00000069
+2026-10-06 08:00:02 state=OPENING temp=57.0 rh=45.0 leds=0x5 status=0x00000069
+2026-10-06 08:00:03 state=OPENING temp=57.0 rh=45.0 leds=0x5 status=0x00000069
+2026-10-06 08:00:04 state=HELD_OPEN temp=57.0 rh=45.0 leds=0x4 status=0x00000062
+2026-10-06 08:00:05 state=HELD_OPEN temp=45.0 rh=45.0 leds=0x4 status=0x00000062
+2026-10-06 08:00:06 state=HELD_OPEN temp=44.9 rh=45.0 leds=0x0 status=0x00000002
+2026-10-06 08:00:07 state=HELD_OPEN temp=44.9 rh=45.0 leds=0x0 status=0x00000002
+2026-10-06 08:00:08 state=HELD_OPEN temp=44.9 rh=45.0 leds=0x0 status=0x00000002
+2026-10-06 08:00:09 state=HELD_OPEN temp=44.9 rh=45.0 leds=0x0 status=0x00000002
+2026-10-06 08:00:10 state=HELD_OPEN temp=44.9 rh=45.0 leds=0x0 status=0x00000002
+2026-10-06 08:00:11 state=CLOSING temp=44.9 rh=45.0 leds=0x2 status=0x00000013
+2026-10-06 08:00:12 state=CLOSING temp=44.9 rh=45.0 leds=0x2 status=0x00000013
+2026-10-06 08:00:13 state=CLOSING temp=44.9 rh=45.0 leds=0x2 status=0x00000013
+2026-10-06 08:00:14 state=CLOSED temp=44.9 rh=45.0 leds=0x0 status=0x00000000
+p90=57.0 index=11 count=15

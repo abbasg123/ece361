@@ -1,26 +1,10 @@
 #ifndef STORE_H
 #define STORE_H
 
+#include "fsm.h"
 #include "sensor.h"
 #include <stddef.h>
 #include <stdint.h>
-/*
- * Store each door reading, state, and uint32_t status word as a record_t.
- * Hide storage behind an opaque store_t interface; eventually use a BST.
- * Order records by temperature in 0.5-degree C bins (K2), preserving duplicates.
- * Support creation, insertion, key lookup, in-order traversal, count,
- * height, comparison through record_compare, and destruction.
- */
-
-//states, start at 0
-typedef enum
-{
-    CLOSED,
-    OPENING,
-    HELD_OPEN,
-    CLOSING,
-    SAFETY_STOP
-} state_t;
 
 typedef struct
 {
@@ -29,57 +13,32 @@ typedef struct
     uint32_t status;
 } record_t;
 
-//only store.c can change, opaque
 typedef struct store store_t;
-
-/*
-record points to current entry
-context passes caller data (&counter)
-
-*/
 typedef void (*store_visit_fn)(const record_t *record, void *context);
 
-/* order records by 0.5C intvl.
- * Records must be non-NULL with non-Infinite temperatures.
- * Returns -1, 0, or 1; 
- * timestamps, humidity, state, status no affect. */
-int record_compare(const record_t *left, const record_t *right);
+/* Compare floor(temperature * 2); a and b must be non-NULL and finite. */
+int record_compare(const record_t *a, const record_t *b);
 
-/* Allocates an empty history.
-   Return addr, or null if no mem
-   Must pass address to store_destroy(); 
-*/
+/* Create an empty tree; NULL on allocation failure. */
 store_t *store_create(void);
 
-
-/* save copy of *record , growing when full.
-   Retain duplicates, earlier insertions before later.
-
-   store/record non null/infinite. returns 0 for success,
-   -1 for bad input or no mem.
-   Failure preseves history, success allows reuse
-*/
+/* Copy one record into the tree; equal keys go right.
+   Returns zero or -1; failure leaves the tree unchanged. */
 int store_insert(store_t *store, const record_t *record);
 
-/* Find the first record in the interval containing temp_c, or NULL.
- * Returned pointers remain valid until the next insert or destroy. */
-const record_t *store_find(const store_t *store, float temp_c);
+/* Visit every record with this quantized key and return the match count.
+   A NULL callback counts without visiting; a NULL store has no matches. */
+size_t store_find(const store_t *store, float temperature,
+                  store_visit_fn visit, void *context);
 
-/* Visit every record with this key; returns the number visited.
- * A NULL callback counts matches without calling anything. */
-size_t store_find_all(const store_t *store, float temp_c,
-                      store_visit_fn visit, void *context);
-
-/* Visit in key order. Callbacks must not insert into or destroy the store. */
+/* Visit records in key order; callbacks must not modify the store. */
 void store_walk(const store_t *store, store_visit_fn visit, void *context);
+
+/* Record count and longest root-to-leaf path in nodes; zero for NULL. */
 size_t store_count(const store_t *store);
-
-/* Temporary array has no tree height: returns 0. The week-8 tree will
- * return its actual height (empty 0, one node 1). */
 size_t store_height(const store_t *store);
+
+/* Free every node and the store; NULL is allowed. */
 void store_destroy(store_t *store);
-
-
-
 
 #endif
