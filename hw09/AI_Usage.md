@@ -1,0 +1,2 @@
+Tool: ChatGPT Base
+I used ChatGPT to write test_ht.c ; it succeeded in writing the tests but it's first attempt at the empty table function had incorrect logic (not including && longest_chain == 0, missing edge case).
